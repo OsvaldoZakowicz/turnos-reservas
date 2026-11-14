@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid, Wrench } from '@lucide/vue';
-import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
-import NavMain from '@/components/NavMain.vue';
-import NavUser from '@/components/NavUser.vue';
+import { usePage } from "@inertiajs/vue3";
+import { computed } from "vue";
+import { Link } from "@inertiajs/vue3";
+import { BookOpen, FolderGit2, LayoutGrid, Wrench } from "@lucide/vue";
+import AppLogo from "@/components/AppLogo.vue";
+import NavFooter from "@/components/NavFooter.vue";
+import NavMain from "@/components/NavMain.vue";
+import NavUser from "@/components/NavUser.vue";
 import {
 	Sidebar,
 	SidebarContent,
@@ -13,36 +15,54 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import ServiceController from '@/actions/App/Http/Controllers/ServiceController';
-import type { NavItem } from '@/types';
+} from "@/components/ui/sidebar";
+import { dashboard, home } from "@/routes";
+import ServiceController from "@/actions/App/Http/Controllers/ServiceController";
+import type { NavItem } from "@/types";
 
-const mainNavItems: NavItem[] = [
+// items del menu para admin
+const adminNavItems: NavItem[] = [
 	{
-		title: 'Dashboard',
+		title: "Dashboard",
 		href: dashboard(),
 		icon: LayoutGrid,
 	},
 	{
-		title: 'Mis Servicios',
+		title: "Mis Servicios",
 		href: ServiceController.index(),
 		icon: Wrench,
 	},
 ];
 
+// items del menu para client
+const clientNavItems: NavItem[] = [
+	{
+		title: "Dashboard",
+		href: dashboard(),
+		icon: LayoutGrid,
+	},
+];
+
+// items del menu para footer
 const footerNavItems: NavItem[] = [
 	{
-		title: 'Repository',
-		href: 'https://github.com/laravel/vue-starter-kit',
+		title: "Repository",
+		href: "https://github.com/laravel/vue-starter-kit",
 		icon: FolderGit2,
 	},
 	{
-		title: 'Documentation',
-		href: 'https://laravel.com/docs/starter-kits#vue',
+		title: "Documentation",
+		href: "https://laravel.com/docs/starter-kits#vue",
 		icon: BookOpen,
 	},
 ];
+
+const page = usePage();
+const isAdmin = computed(() => page.props.auth.user.role === "admin");
+
+const mainNavItems = computed(() =>
+	isAdmin.value ? adminNavItems : clientNavItems,
+);
 </script>
 
 <template>
@@ -51,7 +71,7 @@ const footerNavItems: NavItem[] = [
 			<SidebarMenu>
 				<SidebarMenuItem>
 					<SidebarMenuButton size="lg" as-child>
-						<Link :href="dashboard()">
+						<Link :href="isAdmin ? dashboard() : home()">
 							<AppLogo />
 						</Link>
 					</SidebarMenuButton>

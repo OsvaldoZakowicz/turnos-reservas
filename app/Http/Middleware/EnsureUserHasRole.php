@@ -17,7 +17,7 @@ class EnsureUserHasRole
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         // extraemos un array de roles permitidos
-        $allowed = array_map(fn(string $role): UserRole => UserRole::from($role), $roles);
+        $allowed = array_map(fn (string $role): UserRole => UserRole::from($role), $roles);
 
         // abortar a menos que el rol del usuario en request coincida con un rol permitido
         abort_unless(

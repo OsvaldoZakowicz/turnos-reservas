@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 
 // vista landing
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', LandingController::class)->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // ruta a dashboard
@@ -15,4 +16,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('role:admin');
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

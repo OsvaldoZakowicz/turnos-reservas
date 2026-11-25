@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { formatDuration, formatPrice } from "@/lib/format";
-import type { PublicService } from "@/types";
+import { formatDuration, formatPrice } from '@/lib/format';
+import type { PublicService } from '@/types';
 
 defineProps<{
 	service: PublicService;
@@ -31,10 +31,12 @@ defineProps<{
 				</svg>
 			</div>
 
-			<h3 class="mb-2 font-display text-2xl font-bold">{{ service.name }}</h3>
+			<h3 class="mb-2 font-display text-2xl font-bold">
+				{{ service.name }}
+			</h3>
 			<p
 				v-if="service.description"
-				class="mb-6 text-sm font-light leading-relaxed text-cream-muted"
+				class="mb-6 text-sm leading-relaxed font-light text-cream-muted"
 			>
 				{{ service.description }}
 			</p>
@@ -44,7 +46,9 @@ defineProps<{
 			<div
 				class="flex items-center justify-between border-t border-white/10 pt-6"
 			>
-				<span class="text-xs uppercase tracking-widest text-cream-muted">
+				<span
+					class="text-xs tracking-widest text-cream-muted uppercase"
+				>
 					{{ formatDuration(service.duration_minutes) }}
 				</span>
 				<span class="font-display text-xl font-bold text-gold">
@@ -56,7 +60,7 @@ defineProps<{
 			<button
 				type="button"
 				disabled
-				class="mt-6 w-full border border-gold px-5 py-3 text-sm font-semibold uppercase tracking-wider text-gold transition-colors disabled:cursor-not-allowed disabled:opacity-50 enabled:hover:bg-gold enabled:hover:text-carbon"
+				class="mt-6 w-full border border-gold px-5 py-3 text-sm font-semibold tracking-wider text-gold uppercase transition-colors enabled:hover:bg-gold enabled:hover:text-carbon disabled:cursor-not-allowed disabled:opacity-50"
 			>
 				Reservar
 			</button>

@@ -1,6 +1,6 @@
-const currency = new Intl.NumberFormat("es-AR", {
-	style: "currency",
-	currency: "ARS",
+const currency = new Intl.NumberFormat('es-AR', {
+	style: 'currency',
+	currency: 'ARS',
 });
 
 // el decimal llega como string desde laravel

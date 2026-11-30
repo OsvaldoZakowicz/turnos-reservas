@@ -19,6 +19,12 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ScheduleProvider::class, FixedScheduleProvider::class);
+
+        // etiquetamos las reglas de disponibilidad
+        $this->app->tag(
+            [NoOverlapRule::class],
+            'availability.rules',
+        );
     }
 
     /**

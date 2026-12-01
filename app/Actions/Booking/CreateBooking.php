@@ -48,7 +48,7 @@ final class CreateBooking
             // el lock envuelve la transaccion: se libera despues del commit
             return Cache::lock(self::LOCK_KEY, self::LOCK_SECONDS)->block(
                 self::LOCK_WAIT_SECONDS,
-                fn(): Booking => $this->create($user, $service, $start, $notes),
+                fn (): Booking => $this->create($user, $service, $start, $notes),
             );
         } catch (LockTimeoutException) {
             throw SlotUnavailableException::busy();
@@ -77,7 +77,7 @@ final class CreateBooking
                 'start_time' => $start,
                 'end_time' => $start->addMinutes($service->duration_minutes),
                 'status' => BookingStatus::Pending,
-                'notes' => $notes
+                'notes' => $notes,
             ]);
         });
     }

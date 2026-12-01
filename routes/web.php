@@ -24,4 +24,4 @@ Route::middleware(['auth', 'verified', 'role:client'])->group(function () {
     Route::post('/reservar/{service}', [BookingController::class, 'store'])->name('bookings.store');
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import BookingController from "@/actions/App/Http/Controllers/BookingController";
-import { Scissors } from "@lucide/vue";
-import { formatDuration, formatPrice } from "@/lib/format";
-import type { PublicService } from "@/types";
+import { Link } from '@inertiajs/vue3';
+import BookingController from '@/actions/App/Http/Controllers/BookingController';
+import { Scissors } from '@lucide/vue';
+import { formatDuration, formatPrice } from '@/lib/format';
+import type { PublicService } from '@/types';
 
 defineProps<{
 	service: PublicService;
@@ -36,7 +36,9 @@ defineProps<{
 			<div
 				class="flex items-center justify-between border-t border-white/10 pt-6"
 			>
-				<span class="text-xs tracking-widest text-cream-muted uppercase">
+				<span
+					class="text-xs tracking-widest text-cream-muted uppercase"
+				>
 					{{ formatDuration(service.duration_minutes) }}
 				</span>
 				<span class="font-display text-xl font-bold text-gold">

@@ -19,7 +19,7 @@ final readonly class TimeRange
         public CarbonImmutable $end
     ) {
         if ($end->lessThanOrEqualTo($start)) {
-            throw new InvalidArgumentException("El fin debe ser posterior al inicio");
+            throw new InvalidArgumentException('El fin debe ser posterior al inicio');
         }
     }
 

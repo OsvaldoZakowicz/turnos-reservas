@@ -19,7 +19,9 @@ use Override;
 final class FixedScheduleProvider implements ScheduleProvider
 {
     private const OPENING_HOUR = 9;
+
     private const CLOSING_HOUR = 18;
+
     private const STEP_MINUTES = 15;
 
     #[Override]

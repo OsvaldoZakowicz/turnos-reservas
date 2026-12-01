@@ -23,14 +23,14 @@ use Override;
 final class NoOverlapRule implements AvailabilityRule
 {
     /**
-     * @param Collection<int, Booking> $bookings
+     * @param  Collection<int, Booking>  $bookings
      */
     #[Override]
     public function allows(TimeRange $candidate, Collection $bookings): bool
     {
         // el candidato esta permitido si todas las reservas existentes no se pisan con el
         return $bookings->every(
-            fn(Booking $booking): bool => ! $candidate->overlaps($this->rangeOf($booking)),
+            fn (Booking $booking): bool => ! $candidate->overlaps($this->rangeOf($booking)),
         );
     }
 

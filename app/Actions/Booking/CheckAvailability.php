@@ -21,8 +21,9 @@ final class CheckAvailability
     /**
      * SOLID inversion de dependencias, uso la interfaz
      * tag reglas, puedo incluir mas en service provider
-     * @param ScheduleProvider $schedule ventana del dia y paso entre horarios
-     * @param  iterable<AvailabilityRule>  $rules lista de reglas de disponibilidad
+     *
+     * @param  ScheduleProvider  $schedule  ventana del dia y paso entre horarios
+     * @param  iterable<AvailabilityRule>  $rules  lista de reglas de disponibilidad
      */
     public function __construct(
         private readonly ScheduleProvider $schedule,
@@ -79,6 +80,7 @@ final class CheckAvailability
 
     /**
      * reservas con estado bloqueante que se superponen con el rango dado
+     *
      * @return Collection<int, Booking>
      */
     private function blockingBookings(CarbonImmutable $from, CarbonImmutable $to): Collection
@@ -91,6 +93,7 @@ final class CheckAvailability
 
     /**
      * por cada reserva recuperada, el rango candidato debe superar las reglas de disponibilidad
+     *
      * @param  Collection<int, Booking>  $bookings
      */
     private function satisfiesRules(TimeRange $candidate, Collection $bookings): bool

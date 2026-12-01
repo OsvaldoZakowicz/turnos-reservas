@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toaster as Sonner } from "vue-sonner";
+import { Toaster as Sonner } from 'vue-sonner';
 import {
 	CircleCheckIcon,
 	InfoIcon,
@@ -7,8 +7,8 @@ import {
 	OctagonXIcon,
 	TriangleAlertIcon,
 	XIcon,
-} from "@lucide/vue";
-import "vue-sonner/style.css";
+} from '@lucide/vue';
+import 'vue-sonner/style.css';
 </script>
 <template>
 	<Sonner

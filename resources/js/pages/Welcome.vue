@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Head } from "@inertiajs/vue3";
-import LandingAbout from "@/components/landing/LandingAbout.vue";
-import LandingContact from "@/components/landing/LandingContact.vue";
-import LandingHero from "@/components/landing/LandingHero.vue";
-import LandingServices from "@/components/landing/LandingServices.vue";
-import { PublicService } from "@/types";
+import { Head } from '@inertiajs/vue3';
+import LandingAbout from '@/components/landing/LandingAbout.vue';
+import LandingContact from '@/components/landing/LandingContact.vue';
+import LandingHero from '@/components/landing/LandingHero.vue';
+import LandingServices from '@/components/landing/LandingServices.vue';
+import { PublicService } from '@/types';
 
 defineProps<{
 	canRegister: boolean;

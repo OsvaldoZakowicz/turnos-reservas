@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Head, Link, router, useForm } from "@inertiajs/vue3";
-import { computed } from "vue";
-import BookingController from "@/actions/App/Http/Controllers/BookingController";
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import BookingController from '@/actions/App/Http/Controllers/BookingController';
 
 interface Slot {
 	start: string;
@@ -22,25 +22,25 @@ const props = defineProps<{
 }>();
 
 const form = useForm({
-	start_time: "",
-	notes: "",
+	start_time: '',
+	notes: '',
 });
 
 // fecha local del navegador en formato aaaa-mm-dd
-const today = new Date().toLocaleDateString("en-CA");
+const today = new Date().toLocaleDateString('en-CA');
 
 const prettyDate = computed(() =>
-	new Date(`${props.date}T00:00:00`).toLocaleDateString("es-AR", {
-		weekday: "long",
-		day: "numeric",
-		month: "long",
+	new Date(`${props.date}T00:00:00`).toLocaleDateString('es-AR', {
+		weekday: 'long',
+		day: 'numeric',
+		month: 'long',
 	}),
 );
 
 const prettyPrice = computed(() =>
-	new Intl.NumberFormat("es-AR", {
-		style: "currency",
-		currency: "ARS",
+	new Intl.NumberFormat('es-AR', {
+		style: 'currency',
+		currency: 'ARS',
 		maximumFractionDigits: 0,
 	}).format(Number(props.service.price)),
 );
@@ -53,13 +53,13 @@ function changeDate(event: Event): void {
 	}
 
 	// al cambiar de dia se pierde el horario elegido
-	form.reset("start_time");
+	form.reset('start_time');
 	form.clearErrors();
 
 	router.get(
 		BookingController.create.url(props.service.id),
 		{ date: value },
-		{ preserveState: true, preserveScroll: true, only: ["date", "slots"] },
+		{ preserveState: true, preserveScroll: true, only: ['date', 'slots'] },
 	);
 }
 

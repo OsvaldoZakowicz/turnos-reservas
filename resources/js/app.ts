@@ -1,10 +1,10 @@
-import { createInertiaApp } from "@inertiajs/vue3";
-import { initializeTheme } from "@/composables/useAppearance";
-import AppLayout from "@/layouts/AppLayout.vue";
-import AuthLayout from "@/layouts/AuthLayout.vue";
-import SettingsLayout from "@/layouts/settings/Layout.vue";
-import LandingLayout from "@/layouts/LandingLayout.vue";
-import { initializeFlashToast } from "@/lib/flashToast";
+import { createInertiaApp } from '@inertiajs/vue3';
+import { initializeTheme } from '@/composables/useAppearance';
+import AppLayout from '@/layouts/AppLayout.vue';
+import AuthLayout from '@/layouts/AuthLayout.vue';
+import SettingsLayout from '@/layouts/settings/Layout.vue';
+import LandingLayout from '@/layouts/LandingLayout.vue';
+import { initializeFlashToast } from '@/lib/flashToast';
 
 /**
  * *punto de entrada del frontend
@@ -14,30 +14,30 @@ import { initializeFlashToast } from "@/lib/flashToast";
  * ahi Inertia hace de puente.
  */
 
-const appName = import.meta.env.VITE_APP_NAME || "Laravel";
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 // subcarpetas de resources/js/pages que usare para vistas de cliente
-const landingPrefixes = ["bookings/"];
+const landingPrefixes = ['bookings/'];
 
 // arranca la aplicacion Inertia, define las opciones: title, layout, ...
 void createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),
 	layout: (name) => {
-		console.log("inertia page:", name);
+		console.log('inertia page:', name);
 		switch (true) {
-			case name === "Welcome" ||
+			case name === 'Welcome' ||
 				landingPrefixes.some((prefix) => name.startsWith(prefix)):
 				return LandingLayout;
-			case name.startsWith("auth/"):
+			case name.startsWith('auth/'):
 				return AuthLayout;
-			case name.startsWith("settings/"):
+			case name.startsWith('settings/'):
 				return [AppLayout, SettingsLayout];
 			default:
 				return AppLayout;
 		}
 	},
 	withApp: (app) => {
-		app.directive("focus", {
+		app.directive('focus', {
 			mounted: (el: HTMLElement, shouldFocus) => {
 				if (shouldFocus.value !== false) {
 					el.focus();
@@ -46,7 +46,7 @@ void createInertiaApp({
 		});
 	},
 	progress: {
-		color: "#4B5563",
+		color: '#4B5563',
 	},
 });
 

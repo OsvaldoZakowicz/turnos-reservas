@@ -31,7 +31,7 @@ final class BookingController extends Controller
             'service' => $service->only(['id', 'name', 'price', 'duration_minutes']),
             'date' => $day->toDateString(),
             'slots' => array_map(
-                static fn(TimeRange $slot): array => [
+                static fn (TimeRange $slot): array => [
                     'start' => $slot->start->format('Y-m-d H:i'),
                     'label' => $slot->start->format('H:i'),
                 ],

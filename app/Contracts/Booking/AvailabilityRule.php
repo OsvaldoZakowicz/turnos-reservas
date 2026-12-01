@@ -17,8 +17,8 @@ interface AvailabilityRule
     /**
      * indica si el rango candidato puede reservarse
      *
-     * @param TimeRange $candidate el rango que se esta evaluando, ejemplo 10:00 a 10:45
-     * @param Collection<int, Booking> $bookings reservas que ocupan la agenda
+     * @param  TimeRange  $candidate  el rango que se esta evaluando, ejemplo 10:00 a 10:45
+     * @param  Collection<int, Booking>  $bookings  reservas que ocupan la agenda
      * @return bool true si la regla lo permite
      */
     public function allows(TimeRange $candidate, Collection $bookings): bool;

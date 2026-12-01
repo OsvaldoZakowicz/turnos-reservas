@@ -3,6 +3,7 @@ import { usePage } from "@inertiajs/vue3";
 import { computed } from "vue";
 import LandingFooter from "@/components/landing/LandingFooter.vue";
 import LandingHeader from "@/components/landing/LandingHeader.vue";
+import LandingToaster from "@/components/landing/LandingToaster.vue";
 
 const page = usePage();
 
@@ -28,5 +29,8 @@ const canRegister = computed(() => Boolean(page.props.canRegister));
 		</main>
 
 		<LandingFooter />
+
+		<!-- avisos flash del servidor, los dibuja vue-sonner -->
+		<LandingToaster />
 	</div>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import { BookOpen, FolderGit2, LayoutGrid, Wrench } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -14,11 +16,12 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, home } from '@/routes';
 import ServiceController from '@/actions/App/Http/Controllers/ServiceController';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
+// items del menu para admin
+const adminNavItems: NavItem[] = [
 	{
 		title: 'Dashboard',
 		href: dashboard(),
@@ -31,6 +34,16 @@ const mainNavItems: NavItem[] = [
 	},
 ];
 
+// items del menu para client
+const clientNavItems: NavItem[] = [
+	{
+		title: 'Dashboard',
+		href: dashboard(),
+		icon: LayoutGrid,
+	},
+];
+
+// items del menu para footer
 const footerNavItems: NavItem[] = [
 	{
 		title: 'Repository',
@@ -43,6 +56,13 @@ const footerNavItems: NavItem[] = [
 		icon: BookOpen,
 	},
 ];
+
+const page = usePage();
+const isAdmin = computed(() => page.props.auth.user.role === 'admin');
+
+const mainNavItems = computed(() =>
+	isAdmin.value ? adminNavItems : clientNavItems,
+);
 </script>
 
 <template>
@@ -51,7 +71,7 @@ const footerNavItems: NavItem[] = [
 			<SidebarMenu>
 				<SidebarMenuItem>
 					<SidebarMenuButton size="lg" as-child>
-						<Link :href="dashboard()">
+						<Link :href="isAdmin ? dashboard() : home()">
 							<AppLogo />
 						</Link>
 					</SidebarMenuButton>

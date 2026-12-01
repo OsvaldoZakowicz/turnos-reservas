@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Contracts\Booking\ScheduleProvider;
+use App\Support\Booking\FixedScheduleProvider;
+use App\Support\Booking\Rules\NoOverlapRule;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +18,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(ScheduleProvider::class, FixedScheduleProvider::class);
+
+        // etiquetamos las reglas de disponibilidad
+        $this->app->tag(
+            [NoOverlapRule::class],
+            'availability.rules',
+        );
     }
 
     /**
@@ -37,14 +46,15 @@ class AppServiceProvider extends ServiceProvider
             app()->isProduction(),
         );
 
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null,
+        Password::defaults(
+            fn (): ?Password => app()->isProduction()
+                ? Password::min(12)
+                    ->mixedCase()
+                    ->letters()
+                    ->numbers()
+                    ->symbols()
+                    ->uncompromised()
+                : null,
         );
     }
 }

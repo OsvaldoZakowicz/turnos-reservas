@@ -15,6 +15,13 @@ export default defineConfig({
 				bunny('Instrument Sans', {
 					weights: [400, 500, 600],
 				}),
+				bunny('Playfair Display', {
+					weights: [400, 700],
+					styles: ['normal', 'italic'],
+				}),
+				bunny('Plus Jakarta Sans', {
+					weights: [300, 400, 500, 600],
+				}),
 			],
 		}),
 		inertia(),

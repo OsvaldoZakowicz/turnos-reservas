@@ -61,6 +61,22 @@
 	--color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* tokens de la landing */
+/* cada --color-* genera sus utilidades (bg-carbon, text-gold, border-gold/30, etc.),
+y cada --font-* genera font-display y font-landing. */
+@theme {
+	--color-carbon: #121212;
+	--color-charcoal: #1a1a1a;
+	--color-card-dark: #1e1e1e;
+	--color-cream: #f4f1ea;
+	--color-cream-muted: #d8d4cb;
+	--color-gold: #d4af37;
+	--color-gold-light: #e6ca65;
+
+	--font-display: 'Playfair Display', serif;
+	--font-landing: 'Plus Jakarta Sans', sans-serif;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -168,5 +184,11 @@
 	}
 	body {
 		@apply bg-background text-foreground;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
 	}
 }
